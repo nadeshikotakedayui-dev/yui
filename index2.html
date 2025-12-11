@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================================== */
+        /* 変数定義とリセット */
+        /* ==================================== */
+        :root {
+            --color-main: #DAA7B5; 
+            --color-accent: #A0938A; 
+            --color-background: #FFFFFF;
+            --color-text: #444444; 
+            --color-dark: #6C635B; 
+            --max-width: 1000px;
+            --header-height: 60px; 
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', 'Yu Gothic', '游ゴシック', Meiryo, 'メイリオ', sans-serif;
+            line-height: 1.8; 
+            color: var(--color-text);
+            background-color: var(--color-background);
+        }
+
+        a {
+            color: var(--color-main);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-accent);
+        }
+
+        section {
+            padding: 80px 20px;
+            margin: 0 auto;
+            max-width: var(--max-width);
+            background-color: var(--color-background); 
+            box-shadow: 0 0px 10px rgba(0, 0, 0, 0.03); 
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: var(--color-accent);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--color-main);
+            margin: 10px auto 0;
+        }
+        
+        /* ==================================== */
+        /* ヘッダー / ナビゲーション (PC/モバイル共通) */
+        /* ==================================== */
+        header {
+            background-color: var(--color-dark);
+            color: white;
+            height: var(--header-height);
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 2.5em; 
+            color: var(--color-main);
+            line-height: 1; 
+        }
+
+        header nav ul {
+            display: flex; /* PC表示では横並び */
+            list-style: none;
+            margin: 0;
+        }
+
+        header nav ul li a {
+            color: white;
+            padding: 10px 15px;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        header nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* ハンバーガーアイコン (PCでは非表示) */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: var(--header-height);
+            position: relative;
+            z-index: 1010;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: white;
+            position: absolute;
+            left: 0;
+            transition: all 0.3s;
+        }
+
+        .hamburger span:nth-child(1) { top: calc(50% - 8px); }
+        .hamburger span:nth-child(2) { top: calc(50% - 1px); }
+        .hamburger span:nth-child(3) { top: calc(50% + 6px); }
+
+        /* ハンバーガーメニュー展開時のアイコン ('X'マーク) */
+        .hamburger.is-active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .hamburger.is-active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.is-active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ==================================== */
+        /* ヒーローセクション / タイピングアニメーション */
+        /* ==================================== */
+        
+        #hero {
+            min-height: 50vh; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #F9F7F5 0%, var(--color-background) 100%); 
+            box-shadow: none; 
+            margin-bottom: 0;
+        }
+
+        #hero h2 {
+            font-family: 'Tangerine', cursive;
+            font-size: 3em; 
+            color: var(--color-accent);
+            margin-bottom: 15px;
+            letter-spacing: 0.1em;
+            line-height: 1;
+            font-weight: 700; 
+        }
+
+        #hero p {
+            font-size: 1.3em;
+            color: var(--color-text);
+            display: inline-block;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background-color: var(--color-text);
+            margin-left: 5px;
+            vertical-align: middle;
+            animation: blink 0.7s infinite step-end;
+        }
+        
+        /* ==================================== */
+        /* ABOUTセクション 画像スタイル (修正) */
+        /* ==================================== */
+        
+        /* 画像とテキストを囲むコンテナ */
+        .about-content {
+            overflow: hidden; /* float要素を含むために必要 */
+            margin-bottom: 30px;
+        }
+
+        /* 画像コンテナ */
+        .profile-image-container {
+            /* 📌 修正点: 左寄せと右マージン */
+            float: left; 
+            margin-right: 30px;
+            margin-bottom: 20px; 
+        }
+
+        .profile-image-container img {
+            /* 📌 修正点: サイズを150pxから200pxに拡大 */
+            width: 200px; 
+            height: 200px;
+            border-radius: 50%; 
+            object-fit: cover;
+            border: 4px solid var(--color-main);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* float解除 */
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* ==================================== */
+        /* フェードインアニメーション CSS */
+        /* ==================================== */
+        .fade-in-target {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        
+        .fade-in-target.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================================== */
+        /* Worksセクション / ライトボックス画像スタイル */
+        /* ==================================== */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 30px;
+        }
+        
+        .work-item {
+            background-color: #FAFAFA; 
+            border: 1px solid #EAEAEA;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .work-item img {
+            width: 100%;
+            height: auto;
+            max-height: 180px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border: 1px solid var(--color-main);
+            cursor: pointer; 
+        }
+
+        /* ライトボックス CSS (省略せず維持) */
+        #lightbox-modal {
+            display: none; 
+            position: fixed;
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9); 
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        #lightbox-modal.is-open {
+            display: block;
+            opacity: 1;
+        }
+        
+        #lightbox-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 800px;
+            position: relative;
+            top: 50%; 
+            transform: translateY(-50%);
+        }
+
+        #lightbox-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 90vh; 
+            object-fit: contain; 
+            border: 5px solid white;
+            border-radius: 8px;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        /* ==================================== */
+        /* モバイル表示 (768px以下で適用) */
+        /* ==================================== */
+        @media (max-width: 768px) {
+            
+            /* ABOUTセクションの画像は中央寄せに戻す */
+            .profile-image-container {
+                float: none; 
+                margin: 0 auto 20px; /* 中央寄せ */
+                text-align: center;
+            }
+            .profile-image-container img {
+                margin: 0 auto;
+            }
+            .about-content {
+                overflow: visible; /* floatは使用しない */
+            }
+
+            /* ナビゲーションの初期位置（画面右外）*/
+            header nav {
+                position: fixed;
+                top: 0;
+                right: -300px; 
+                width: 300px;
+                height: 100vh;
+                background-color: var(--color-dark);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+                transition: right 0.4s ease-in-out;
+                z-index: 1000;
+            }
+
+            /* メニュー展開時 */
+            header nav.is-open {
+                right: 0;
+            }
+            
+            /* PC用の横並びを解除 */
+            header nav ul {
+                flex-direction: column; 
+                padding-top: var(--header-height);
+                height: 100%;
+            }
+            
+            header nav ul li a {
+                padding: 15px 20px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            /* ハンバーガーアイコンを表示 */
+            .hamburger {
+                display: block;
+            }
+
+            /* オーバーレイ (メニュー外クリック用) */
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+            }
+            
+            .overlay.is-active {
+                display: block;
+            }
+            
+             /* Worksセクションのレスポンシブ調整 */
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr); 
+            }
+        }
+        @media (max-width: 500px) {
+            .works-grid {
+                grid-template-columns: 1fr; 
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <header id="main-header">
+        <h1>My Portfolio</h1>
+        
+        <div class="hamburger" id="hamburger-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav id="main-nav">
+            <ul>
+                <li><a href="#hero">ホーム</a></li>
+                <li><a href="#about">私について</a></li>
+                <li><a href="#skills">スキル</a></li>
+                <li><a href="#works">作品</a></li>
+                <li><a href="#contacts">連絡先</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div>
+            <h2>武田 由衣</h2>
+            <p id="typing-text"></p>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="fade-in-target">私について</h2>
+        
+        <div class="about-content clearfix">
+            <figure class="profile-image-container fade-in-target">
+                <img src="images/nigaoe.png" alt="武田由衣の似顔絵">
+            </figure>
+            
+            <p class="fade-in-target">武田由衣（たけだ ゆい）と申します。
+            現在は専業主婦として家庭を支える傍ら、新たな分野への挑戦としてパソコンスキルの習得に励んでいます。
+            この時間を活用し、今後はデジタル分野で貢献できるよう、専門の講座でパソコンスキルを熱心に学んでいます。
+            このポートフォリオも、AIを活用しながら作成を進めている挑戦の証です。
+            これまでの経験で培った**コミュニケーション能力や丁寧さ**を活かし、新しいスキルで皆様のお役に立てることを目指しています。</p>
+        </div>
+        
+        <h3 class="fade-in-target">これまでの経歴</h3>
+        <p class="fade-in-target">高校卒業後、東京にて歯科助手として勤務を開始しました。
+        その後、秋田に移住し、別の歯科医院でも歯科助手として勤務。
+        **合計11年間**、医療の現場で患者様への細やかな配慮や、チームとしての連携を大切にしてきました。</p>
+        
+        <h3 class="fade-in-target">現在と目標</h3>
+        <p class="fade-in-target">夫の転職と妊娠を機に歯科助手の職を辞し、現在は専業主婦として生活しています。</p>
+    </section>
+
+    <section id="skills">
+        <h2 class="fade-in-target">スキル</h2>
+        <ul class="fade-in-target">
+            <li>HTML5 / CSS3</li>
+            <li>JavaScript</li>
+            <li>ウェブデザイン基礎</li>
+            <li>〇〇ツール</li>
+            <li>コミュニケーション能力</li>
+            <li>チームワーク</li>
+        </ul>
+        <p style="text-align: center; margin-top: 20px; font-style: italic;">※現在習得中のスキルについては、適宜このリストを修正してください。</p>
+    </section>
+
+    <section id="works">
+        <h2 class="fade-in-target">作品</h2>
+        <div class="works-grid">
+            <article class="work-item fade-in-target">
+                <img src="images/family.png" alt="作品1のサムネイル">
+                <h3>作品タイトル 1</h3>
+                <p>この作品は〇〇の目的で制作しました。使用技術：HTML, CSS, JavaScript。</p>
+                <a href="#">詳細を見る &gt;</a>
+            </article>
+
+            <article class="work-item fade-in-target">
+                <img src="images/eiga.png" alt="作品2のサムネイル">
+                <h3>作品タイトル 2</h3>
+                <p>〇〇に関するウェブサイトです。レスポンシブデザインに対応。</p>
+                <a href="#">詳細を見る &gt;</a>
+            </article>
+
+            <article class="work-item fade-in-target">
+                <img src="https://via.placeholder.com/400x250/DAA7B5/FFFFFF?text=Work+3" alt="作品3のサムネイル">
+                <h3>作品タイトル 3</h3>
+                <p>個人プロジェクトとして作成したツールです。技術スタック：React, Node.js。</p>
+                <a href="#">詳細を見る &gt;</a>
+            </article>
+
+            <article class="work-item fade-in-target">
+                <img src="https://via.placeholder.com/400x250/DAA7B5/FFFFFF?text=Work+4" alt="作品4のサムネイル">
+                <h3>作品タイトル 4</h3>
+                <p>大学の課題で制作したランディングページ。</p>
+                <a href="#">詳細を見る &gt;</a>
+            </article>
+
+            <article class="work-item fade-in-target">
+                <img src="https://via.placeholder.com/400x250/DAA7B5/FFFFFF?text=Work+5" alt="作品5のサムネイル">
+                <h3>作品タイトル 5</h3>
+                <p>デザインとコーディングを担当した架空の企業のサイト。</p>
+                <a href="#">詳細を見る &gt;</a>
+            </article>
+
+            <article class="work-item fade-in-target">
+                <img src="https://via.placeholder.com/400x250/DAA7B5/FFFFFF?text=Work+6" alt="作品6のサムネイル">
+                <h3>作品タイトル 6</h3>
+                <p>ブログ形式のサイト。カスタムテーマを作成。</p>
+                <a href="#">詳細を見る &gt;</a>
+            </article>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <h2 class="fade-in-target">連絡先</h2>
+        <address class="fade-in-target">
+            <p>お仕事のご依頼やお問い合わせは、以下の方法でご連絡ください。</p>
+            <ul>
+                <li>メール: <a href="mailto:your.email@example.com">your.email@example.com</a></li>
+                <li>LinkedIn: <a href="https://linkedin.com/in/yourprofile">Your LinkedIn Profile</a></li>
+                <li>GitHub: <a href="https://github.com/yourusername">Your GitHub</a></li>
+            </ul>
+        </address>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Portfolio. All rights reserved.</p>
+    </footer>
+
+    <div id="lightbox-modal">
+        <span class="close-btn">&times;</span> 
+        <div id="lightbox-content">
+            <img id="lightbox-image" src="" alt="拡大画像">
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. ハンバーガーメニュー処理 ---
+            const hamburger = document.getElementById('hamburger-menu');
+            const nav = document.getElementById('main-nav');
+            const overlay = document.querySelector('.overlay');
+            const navLinks = document.querySelectorAll('#main-nav a'); // メニュー内のリンク
+
+            function toggleMenu() {
+                hamburger.classList.toggle('is-active');
+                nav.classList.toggle('is-open');
+                overlay.classList.toggle('is-active');
+                // メニューが開いているときはスクロールを禁止
+                document.body.style.overflow = nav.classList.contains('is-open') ? 'hidden' : '';
+            }
+
+            hamburger.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+
+            // --- 2. タイピングアニメーション処理 ---
+            const typingElement = document.getElementById('typing-text');
+            const fullText = "Welcome to my journey into the digital field."; 
+            const totalDuration = 2000; 
+            const charCount = fullText.length;
+            const delayPerChar = totalDuration / charCount;
+
+            let charIndex = 0;
+            let cursorElement;
+
+            function startTyping() {
+                cursorElement = document.createElement('span');
+                cursorElement.classList.add('typing-cursor');
+                typingElement.appendChild(cursorElement);
+
+                const timer = setInterval(() => {
+                    if (charIndex < charCount) {
+                        const nextChar = fullText.charAt(charIndex);
+                        
+                        typingElement.removeChild(cursorElement);
+                        typingElement.innerHTML += nextChar;
+                        typingElement.appendChild(cursorElement);
+                        
+                        charIndex++;
+                    } else {
+                        clearInterval(timer);
+                    }
+                }, delayPerChar);
+            }
+            
+            startTyping();
+
+            // --- 3. スムーススクロール処理 ---
+            const header = document.getElementById('main-header');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        const headerHeight = header.offsetHeight;
+                        const targetPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = window.scrollY + targetPosition - headerHeight;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                        
+                        // スマホ幅以下でのみ、スクロール後にメニューを閉じる
+                        if (window.innerWidth <= 768 && nav.classList.contains('is-open')) {
+                            setTimeout(toggleMenu, 300);
+                        }
+                    }
+                });
+            });
+
+
+            // --- 4. フェードインアニメーション処理 (Intersection Observer) ---
+            const targets = document.querySelectorAll('.fade-in-target');
+            const options = {
+                root: null,
+                rootMargin: '0px 0px -50px 0px', 
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, options);
+
+            targets.forEach(target => {
+                observer.observe(target);
+            });
+
+
+            // --- 5. 作品画像拡大表示（ライトボックス）処理 ---
+            const modal = document.getElementById('lightbox-modal');
+            const modalImg = document.getElementById('lightbox-image');
+            const closeBtn = document.querySelector('.close-btn');
+            const workImages = document.querySelectorAll('.work-item img');
+
+            function openModal(imageSrc) {
+                modal.classList.add('is-open');
+                modalImg.src = imageSrc;
+                document.body.style.overflow = 'hidden'; 
+            }
+
+            function closeModal() {
+                modal.classList.remove('is-open');
+                document.body.style.overflow = '';
+            }
+
+            workImages.forEach(img => {
+                img.addEventListener('click', function() {
+                    openModal(this.src);
+                });
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape" && modal.classList.contains('is-open')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
